@@ -1,0 +1,10 @@
+# made by setup.sh
+extra/
+cache/
+database/
+dubs-data/
+passwd
+
+.env
+*.token
+.DS_Store

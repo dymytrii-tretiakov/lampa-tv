@@ -1,0 +1,132 @@
+# Mikai (anime dubbed and subtitled in Ukrainian) for Lampac's Catalog module. API: https://api.mikai.me
+# Filters it knows: formats, statuses, years, seasons, genres; sort: year, views (an unknown sort is ignored silently).
+enable: true
+jsonPath: true
+displayindex: 1
+displayname: Mikai
+host: https://api.mikai.me
+# minutes; the site runs on a small server
+cache_time: 60
+
+movie_cats:
+  - "formats=movie"
+
+catalog_key: Популярне
+
+# "[key] Name": key is the section of Lampa's own menu, used when Mikai is chosen as the main source
+menu:
+  - categories:
+      "[anime] Усе аніме": "all"
+      "[tv] Серіали": "formats=tv,ona"
+      "[movie] Фільми": "formats=movie"
+      "[relise] Виходять зараз": "statuses=ongoing"
+      "Екшн": "genres=action"
+      "Фентезі": "genres=fantasy"
+      "Пригоди": "genres=adventure"
+      "Драма": "genres=drama"
+      "Комедія": "genres=comedy"
+      "Ісекай": "genres=isekai"
+      "Романтика": "genres=romance"
+      "Надприродне": "genres=supernatural"
+      "Повсякденність": "genres=slice of life"
+      "Детектив": "genres=mystery"
+      "Наукова фантастика": "genres=sci-fi"
+      "Психологічне": "genres=psychological"
+      "Трилер": "genres=thriller"
+      "Жахи": "genres=horror"
+      "Спорт": "genres=sports"
+      "Меха": "genres=mecha"
+    sort:
+      Популярне: views
+      Новинки: year
+    format:
+      sort: |
+        string u = $"v1/anime/search?page={page}&limit=24&sort={sort}&order=desc";
+        return cat == "all" ? u : $"{u}&{cat.Replace(" ", "%20")}";
+
+search:
+  uri: v1/anime/search?page={page}&limit=24&sort=views&order=desc&name={search}
+
+content:
+  nodes: "$.result[*]"
+  serial_key:
+    attribute: format
+    format: |
+      return value == "movie" ? null : value;
+  name:
+    node: details.names
+    attribute: name
+  original_name:
+    node: details.names
+    attributes: [nameNative, nameEnglish]
+  # a path, not the bare id: Lampa keeps history and bookmarks by id, and a number would collide with TMDB ids
+  href:
+    attribute: id
+    format: |
+      return $"v1/anime/{value}";
+  image:
+    node: media
+    attribute: posterUid
+    format: |
+      return $"https://images.mikai.me/poster/medium/{value}.webp";
+  year:
+    attribute: year
+  total_pages:
+    attribute: total
+    format: |
+      return ((int.Parse(value) + 23) / 24).ToString();
+  args:
+    - name_arg: vote_average
+      node: details.externalRatings
+      attribute: malScore
+  # the family TV: 18+ titles are left out
+  eval: |
+    return row.Value<bool>("isAdult") ? null : pl;
+
+card_parse:
+  node: result
+  name:
+    node: details.names
+    attribute: name
+  original_name:
+    node: details.names
+    attributes: [nameNative, nameEnglish]
+  year:
+    attribute: year
+  image:
+    node: media
+    attribute: posterUid
+    format: |
+      return $"https://images.mikai.me/poster/medium/{value}.webp";
+  description:
+    node: details
+    attribute: description
+
+card_args:
+  - name_arg: genres
+    node: details
+    attribute: genres
+    format: |
+      return string.Join(", ", JArray.Parse(value).Select(g => g.Value<string>("ukrainian") ?? g.Value<string>("name")));
+  - name_arg: vote_average
+    node: details.externalRatings
+    attribute: malScore
+  - name_arg: runtime
+    node: details.episodesInformation
+    attribute: durationMin
+  - name_arg: imdb_id
+    node: externalLinks
+    attribute: imdbId
+  # Lampac offers its anime sources only for ja/zh cards
+  - name_arg: original_language
+    attribute: id
+    format: |
+      return "ja";
+
+# no seasons or episode counts: TMDB has them for the whole show, a Mikai entry is one season
+tmdb_injects:
+  - backdrop_path
+  - videos
+  - credits
+  - recommendations
+  - similar
