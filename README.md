@@ -30,6 +30,7 @@ This is a personal setup, shared as it is. It is used on an LG TV (webOS 25) and
 - [Security and privacy](#security-and-privacy)
 - [Files and development](#files-and-development)
 - [Notes](#notes)
+- [License](#license)
 
 ## Before and after
 
@@ -596,3 +597,8 @@ Google or Apple.
 
 Built on [Lampa](https://github.com/yumata/lampa), [Lampac NextGen](https://github.com/lampac-nextgen/lampac) and
 [lampac-extra](https://github.com/TrueNihilisme/lampac-extra). Thanks to their authors.
+
+## License
+
+[MIT](LICENSE) for the code in this repository. Lampa, Lampac and lampac-extra are separate projects with their own licenses,
+and the film posters and frames in the screenshots belong to their owners.

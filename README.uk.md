@@ -30,6 +30,7 @@
 - [Безпека і приватність](#безпека-і-приватність)
 - [Файли і розробка](#файли-і-розробка)
 - [Примітки](#примітки)
+- [Ліцензія](#ліцензія)
 
 ## Було і стало
 
@@ -593,3 +594,8 @@ Samsung, Google чи Apple.
 
 Побудовано на [Lampa](https://github.com/yumata/lampa), [Lampac NextGen](https://github.com/lampac-nextgen/lampac) і
 [lampac-extra](https://github.com/TrueNihilisme/lampac-extra). Дякуємо їхнім авторам.
+
+## Ліцензія
+
+[MIT](LICENSE) на код у цьому репозиторії. Lampa, Lampac і lampac-extra — окремі проєкти зі своїми ліцензіями, а постери й кадри
+фільмів на скриншотах належать їхнім власникам.
